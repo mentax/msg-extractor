@@ -1202,7 +1202,7 @@ class MessageBase(MSGFile):
         # Get a list of image tags to see if we can inject into. If the source
         # of an image starts with "cid:" that means it is one of the attachments
         # and is using the content id of that attachment.
-        tags = (tag for tag in soup.findAll('img') if tag.get('src') and tag.get('src').startswith('cid:'))
+        tags = (tag for tag in soup.find_all('img') if tag.get('src') and tag.get('src').startswith('cid:'))
 
         for tag in tags:
             # Iterate through the attachments until we get the right one.
